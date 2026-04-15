@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pentestkit"
+version = "0.1.0"
+description = "Authorized pentest automation toolkit for Kali Linux"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Leha" }]
+dependencies = []
+
+[project.scripts]
+pentestkit = "pentestkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pentestkit*"]
