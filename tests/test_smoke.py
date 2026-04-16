@@ -4,7 +4,6 @@ import shutil
 
 from pentestkit.cli import main
 from pentestkit.project import ProjectManager, PentestProject, Finding, ProjectStatus
-from pentestkit.database import PentestDatabase
 from pentestkit.scanner import VulnerabilityScanner, export_findings_json
 
 
@@ -108,54 +107,6 @@ class TestFindings:
         project.add_finding(Finding(title="Vuln 3", severity="high"))
         
         stats = project.get_finding_stats()
-        
-        assert stats["critical"] == 1
-        assert stats["high"] == 2
-
-
-class TestDatabase:
-    """Тесты базы данных"""
-    
-    def test_create_project_in_db(self, tmp_path):
-        """Тест создания проекта в БД"""
-        db = PentestDatabase(db_path=tmp_path / "test.db")
-        
-        db.create_project({
-            "id": "test123",
-            "name": "DB Test",
-            "client_name": "Client",
-        })
-        
-        project = db.get_project("test123")
-        assert project is not None
-        assert project["name"] == "DB Test"
-    
-    def test_add_finding_to_db(self, tmp_path):
-        """Тест добавления находки в БД"""
-        db = PentestDatabase(db_path=tmp_path / "test.db")
-        
-        db.create_project({"id": "proj1", "name": "Test"})
-        
-        db.add_finding("proj1", {
-            "id": "finding1",
-            "title": "Test Vuln",
-            "severity": "high",
-        })
-        
-        findings = db.get_findings("proj1")
-        assert len(findings) == 1
-        assert findings[0]["title"] == "Test Vuln"
-    
-    def test_finding_stats_from_db(self, tmp_path):
-        """Тест статистики из БД"""
-        db = PentestDatabase(db_path=tmp_path / "test.db")
-        
-        db.create_project({"id": "proj2", "name": "Test"})
-        db.add_finding("proj2", {"id": "f1", "title": "C", "severity": "critical"})
-        db.add_finding("proj2", {"id": "f2", "title": "H", "severity": "high"})
-        db.add_finding("proj2", {"id": "f3", "title": "H2", "severity": "high"})
-        
-        stats = db.get_finding_stats("proj2")
         
         assert stats["critical"] == 1
         assert stats["high"] == 2

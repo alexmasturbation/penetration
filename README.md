@@ -1,15 +1,6 @@
 # Pentest Toolkit (Python + Bash)
 
-Modular penetration testing toolkit for Kali Linux focused on authorized assessments.
-
-## Legal Notice
-
-This tool is intended **only** for legal use:
-- your own systems,
-- approved lab/CTF environments,
-- or targets with explicit written authorization.
-
-Do not use this toolkit against unauthorized targets.
+Modular penetration testing toolkit for Kali Linux.
 
 ## Features
 
@@ -31,23 +22,30 @@ Do not use this toolkit against unauthorized targets.
 - CVE and CVSS tracking
 - Web application vulnerability scanner
 
+### Authentication & Authorization
+- OAuth2 provider with access/refresh tokens
+- User management with roles (admin, auditor, user, guest)
+- Permission-based access control
+- Secure password hashing (PBKDF2)
+
 ### Reporting
 - Project-specific reports (Markdown/JSON)
 - Executive summaries
 - Findings by severity
 - Export capabilities
 
-### Database
-- SQLite storage for projects, findings, targets
-- Activity logging
-- Data export/import
-
 ## Installation
 
+Рекомендуемый способ установки на Kali Linux (и другие Linux-дистрибутивы) через `pipx`.
+Это установит утилиту глобально и изолированно, после чего вы сможете вызывать `pentestkit` из любого контекста (как `nmap` или `msfvenom`).
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
+# 1. Установите pipx, если он еще не установлен:
+sudo apt update && sudo apt install -y pipx
+pipx ensurepath
+
+# 2. Установите пакет
+pipx install .
 ```
 
 ## Quick Start
@@ -193,6 +191,7 @@ sudo apt update && sudo apt install -y nmap
 ## Configuration
 
 Database location: `projects/pentestkit.db`
+Auth data location: `data/`
 
 ## License
 
